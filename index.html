@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4efe5">
+  <title>A Little Place of Peace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="A Little Place of Peace home">
+        <span class="brand-mark">☼</span><span><b>A little place</b><small>of peace</small></span>
+      </a>
+      <div class="weather-note"><span class="weather-icon" id="weather-icon">☔</span><span><b id="weather-label">Soft rain</b><small id="day-label">A slow Sunday · 4:18 pm</small></span></div>
+      <button class="sound-button" id="sound-toggle" aria-label="Open sound settings"><span>♫</span><span class="sound-label">Sounds</span><i class="sound-dot"></i></button>
+    </header>
+
+    <section class="game-layout" aria-label="Cottage game">
+      <nav class="place-nav" aria-label="Places">
+        <span class="nav-caption">YOUR PLACES</span>
+        <button class="place-button active" data-scene="cottage" title="Cottage"><span>⌂</span><small>Home</small></button>
+        <button class="place-button" data-scene="garden" title="Garden"><span>❀</span><small>Garden</small></button>
+        <button class="place-button" data-scene="lake" title="By the lake"><span>≈</span><small>Lake</small></button>
+        <button class="place-button" data-scene="forest" title="Forest path"><span>♧</span><small>Woods</small></button>
+        <div class="nav-spacer"></div>
+        <button class="place-button journal-nav" id="journal-toggle" title="Little journal"><span>▤</span><small>Journal</small></button>
+      </nav>
+
+      <section class="world-card" aria-label="Explore your peaceful world">
+        <div class="scene-heading"><div><span class="eyebrow" id="scene-eyebrow">A WARM LITTLE HIDEAWAY</span><h1 id="scene-title">The cottage</h1></div><div class="scene-tools"><button id="weather-change" class="round-tool" title="Change the weather" aria-label="Change the weather">☼</button><button id="decor-toggle" class="round-tool" title="Change your decor" aria-label="Change your decor">✿</button></div></div>
+        <div class="art-frame" id="art-frame">
+          <div class="scene-art cottage-scene" id="cottage-scene" aria-label="Illustrated cozy cottage interior">
+            <div class="room-wall"></div><div class="wall-wash"></div>
+            <div class="window-frame"><div class="window-sky"><div class="moon"></div><div class="distant-hill"></div><div class="near-hill"></div><div class="window-rain" id="window-rain"></div><span class="window-glow"></span></div><i class="window-cross-v"></i><i class="window-cross-h"></i><div class="window-sill"></div></div>
+            <div class="picture-frame"><span>☾</span><small>slow down</small></div>
+            <div class="shelf"><span>▰</span><span>◒</span><span>▰</span><span>◓</span><span class="tiny-plant">♣</span></div>
+            <div class="fireplace" data-thing="fireplace" role="button" tabindex="0" aria-label="Tend the fireplace"><div class="mantel"><span>✿</span><span>✿</span><span>◉</span></div><div class="fireplace-stone"><div class="fire-opening"><div class="flame flame-one"></div><div class="flame flame-two"></div><div class="ember"></div></div></div></div>
+            <div class="armchair" data-thing="book" role="button" tabindex="0" aria-label="Read a book"><div class="chair-back"></div><div class="chair-seat"></div><div class="chair-arm"></div><div class="chair-cushion"></div><div class="chair-leg"></div><div class="throw"></div></div>
+            <div class="side-table" data-thing="tea"><div class="table-top"></div><div class="table-leg"></div><div class="tea-cup"><i></i></div><span class="steam steam-a"></span><span class="steam steam-b"></span></div>
+            <div class="plant plant-one" data-thing="plant" role="button" tabindex="0" aria-label="Water the plants"><span class="leaf l1"></span><span class="leaf l2"></span><span class="leaf l3"></span><span class="leaf l4"></span><span class="pot"></span></div>
+            <div class="plant plant-two" data-thing="plant" role="button" tabindex="0" aria-label="Water the plants"><span class="leaf l1"></span><span class="leaf l2"></span><span class="leaf l3"></span><span class="pot"></span></div>
+            <div class="cat" data-thing="cat" role="button" tabindex="0" aria-label="Pet Miso the cat"><span class="cat-tail"></span><span class="cat-body"></span><span class="cat-head"><i class="ear e1"></i><i class="ear e2"></i><i class="cat-eye"></i><i class="cat-eye eye2"></i><i class="cat-nose"></i></span></div>
+            <div class="rug"></div><div class="floor"></div><div class="floorboards"></div>
+            <div class="room-sparkles"><i>✦</i><i>·</i><i>✦</i><i>·</i><i>✧</i></div>
+            <div class="scene-hint" id="scene-hint">A quiet afternoon, just for you <span>✦</span></div>
+          </div>
+          <div class="scene-art outdoor-scene garden-scene" id="garden-scene" aria-label="Illustrated cottage garden" hidden>
+            <svg viewBox="0 0 1000 570" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gardenSky" x2="0" y2="1"><stop stop-color="#f3bb91"/><stop offset="1" stop-color="#dce4b5"/></linearGradient><linearGradient id="grass" x2="0" y2="1"><stop stop-color="#86a779"/><stop offset="1" stop-color="#536f54"/></linearGradient></defs><rect width="1000" height="570" fill="url(#gardenSky)"/><circle cx="780" cy="112" r="58" fill="#ffd69a" opacity=".8"/><path d="M0 245 Q180 110 390 244T800 209T1100 232V570H0Z" fill="#a3b98d"/><path d="M0 315 Q240 190 482 320T1000 270V570H0Z" fill="url(#grass)"/><path d="M0 411 Q260 325 468 407T1000 370V570H0Z" fill="#66845c"/><path d="M0 467 Q233 386 480 468T1000 436V570H0Z" fill="#506e50"/><path d="M366 570 Q450 449 495 407Q538 458 652 570Z" fill="#c9ae8b"/><path d="M370 570 Q462 455 495 424" fill="none" stroke="#ddc5a1" stroke-width="6" opacity=".55"/><g class="garden-cottage"><path d="M82 287V190L196 117L311 190V321H82Z" fill="#e9d8bd"/><path d="M65 199L196 103L327 199L310 213L196 136L84 214Z" fill="#795c4c"/><rect x="119" y="227" width="48" height="63" rx="23" fill="#826552"/><rect x="204" y="215" width="74" height="54" rx="3" fill="#c1d5ca"/><path d="M241 215v54m-37-27h74" stroke="#fff0d6" stroke-width="5"/><rect x="287" y="145" width="28" height="49" fill="#896851"/><circle cx="200" cy="98" r="13" fill="#eddfc5"/></g><g class="flowers"><g fill="#f1d290"><circle cx="75" cy="424" r="9"/><circle cx="103" cy="453" r="7"/><circle cx="215" cy="398" r="8"/><circle cx="868" cy="409" r="9"/><circle cx="917" cy="457" r="7"/></g><g fill="#de9b99"><circle cx="135" cy="416" r="8"/><circle cx="824" cy="447" r="8"/><circle cx="700" cy="397" r="7"/><circle cx="271" cy="478" r="9"/></g><g fill="#f3e8ce"><circle cx="177" cy="466" r="7"/><circle cx="758" cy="470" r="9"/><circle cx="950" cy="391" r="8"/></g></g><g fill="#425c49"><ellipse cx="532" cy="365" rx="37" ry="16"/><ellipse cx="630" cy="331" rx="49" ry="22"/><ellipse cx="727" cy="359" rx="40" ry="17"/></g><g fill="#f4ddb1"><circle cx="529" cy="355" r="10"/><circle cx="638" cy="322" r="11"/><circle cx="716" cy="353" r="9"/></g></svg>
+            <button class="outdoor-hotspot watering-can" data-thing="garden" aria-label="Water the flower beds">✿<small>Water the flowers</small></button><button class="outdoor-hotspot birdhouse" data-thing="birds" aria-label="Leave seeds for the birds">♧<small>Leave a little seed</small></button><div class="scene-hint">The garden is waking up <span>✿</span></div>
+          </div>
+          <div class="scene-art outdoor-scene lake-scene" id="lake-scene" aria-label="Illustrated quiet lakeside" hidden>
+            <svg viewBox="0 0 1000 570" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="lakeSky" x2="0" y2="1"><stop stop-color="#e8b99a"/><stop offset="1" stop-color="#d6d9bb"/></linearGradient><linearGradient id="lakeWater" x2="0" y2="1"><stop stop-color="#9bb9a8"/><stop offset="1" stop-color="#6d968c"/></linearGradient></defs><rect width="1000" height="570" fill="url(#lakeSky)"/><circle cx="512" cy="131" r="62" fill="#ffe0a9" opacity=".88"/><path d="M0 265L155 127L281 254L430 101L600 264L744 129L1000 274V390H0Z" fill="#889b83"/><path d="M0 287L155 160L282 282L430 143L600 292L744 169L1000 302V410H0Z" fill="#a4af8d"/><path d="M0 319Q250 283 500 326T1000 314V570H0Z" fill="url(#lakeWater)"/><path d="M0 435Q240 392 510 436T1000 418V570H0Z" fill="#67897d" opacity=".45"/><g stroke="#e8e4c9" stroke-width="3" opacity=".48"><path d="M387 354h195M424 376h128M344 408h270M430 451h145M80 380h114M768 367h148M690 425h213"/></g><path d="M0 418Q156 376 288 444T570 419V570H0Z" fill="#516c53"/><path d="M680 443Q840 378 1000 425V570H670Z" fill="#526b53"/><g fill="#3d5d49"><path d="M75 354l45-180 47 180zM135 367l43-150 40 150zM811 398l62-235 60 235zM902 405l44-176 46 176z"/><path d="M785 403l30-135 35 135z"/></g><path d="M423 447q72-30 139 0l-28 15h-86z" fill="#775d49"/><path d="M494 424v28" stroke="#594938" stroke-width="5"/><g fill="#fff0cc"><circle cx="94" cy="460" r="6"/><circle cx="138" cy="482" r="5"/><circle cx="912" cy="468" r="7"/><circle cx="851" cy="493" r="5"/></g></svg><button class="outdoor-hotspot lake-stone" data-thing="lake" aria-label="Listen to the water">≈<small>Listen to the water</small></button><button class="outdoor-hotspot picnic" data-thing="birds" aria-label="Watch the birds">♡<small>Watch the birds</small></button><div class="scene-hint">A little time beside the water <span>≈</span></div>
+          </div>
+          <div class="scene-art outdoor-scene forest-scene" id="forest-scene" aria-label="Illustrated forest path" hidden>
+            <svg viewBox="0 0 1000 570" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="forestSky" x2="0" y2="1"><stop stop-color="#d1d2b2"/><stop offset="1" stop-color="#8d9e7e"/></linearGradient></defs><rect width="1000" height="570" fill="url(#forestSky)"/><circle cx="502" cy="221" r="105" fill="#f7dda9" opacity=".52"/><path d="M0 255L156 61L321 264L445 29L628 269L783 43L1000 260V570H0Z" fill="#59765a"/><path d="M0 328L112 84L244 329L344 69L495 341L681 66L817 331L917 97L1000 290V570H0Z" fill="#46664f"/><path d="M0 414Q236 348 425 408T1000 394V570H0Z" fill="#587452"/><path d="M402 570Q472 424 481 325Q501 294 517 326Q528 436 627 570Z" fill="#cfb897"/><path d="M458 570Q493 429 493 332" fill="none" stroke="#ead5b4" stroke-width="9" opacity=".55"/><g fill="#354e41"><path d="M51 410L121 102L187 410zM184 426L252 167L321 426zM719 433L800 126L870 433zM850 437L919 172L989 437z"/></g><g stroke="#a7b27c" stroke-width="9" stroke-linecap="round" opacity=".65"><path d="M272 263q-57-79-108-79m108 79q57-84 99-92M680 280q-52-89-101-106m101 106q57-78 102-94M125 327q55-72 102-74m563 42q58-73 104-78"/></g><g fill="#f1d29b" opacity=".8"><circle cx="360" cy="232" r="5"/><circle cx="645" cy="184" r="6"/><circle cx="735" cy="333" r="5"/><circle cx="294" cy="352" r="6"/><circle cx="574" cy="276" r="4"/></g></svg><button class="outdoor-hotspot forest-mushroom" data-thing="surprise" aria-label="Look closer at the mushrooms">✿<small>Look a little closer</small></button><button class="outdoor-hotspot forest-path" data-thing="walk" aria-label="Take the winding path">⌁<small>Follow the winding path</small></button><div class="scene-hint">The woods are full of small things <span>✧</span></div>
+          </div>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </div>
+        <div class="activity-bar"><span class="activity-label">A LITTLE SOMETHING TO DO</span><div class="activity-actions" id="activity-actions"><button data-action="tea"><span>☕</span>Make something warm</button><button data-action="read"><span>▤</span>Read by the fire</button><button data-action="garden"><span>❀</span>Tend the garden</button><button data-action="cook"><span>♨</span>Cook a little soup</button><button data-action="birds"><span>♫</span>Feed the birds</button><button data-action="walk"><span>↟</span>Take a slow walk</button></div></div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="welcome-card"><span class="tiny-sun">☼</span><p class="eyebrow">A NOTE TO YOURSELF</p><p class="welcome-copy" id="welcome-copy">You don't have to be anywhere else right now.</p><span class="signature">— with kindness</span></div>
+        <div class="now-card"><div class="card-head"><span>Little comforts</span><span class="comfort-icon">♡</span></div><div class="comfort-list" id="comfort-list"><div><span class="comfort-symbol tea-symbol">⌂</span><span>Warm drink</span><b id="warm-count">ready</b></div><div><span class="comfort-symbol">✿</span><span>Garden</span><b id="garden-count">growing</b></div><div><span class="comfort-symbol">♡</span><span>Miso</span><b id="cat-count">napping</b></div></div><button class="journal-link" id="journal-open">See your little journal <span>↗</span></button></div>
+        <div class="breath-card"><div class="breath-orb" id="breath-orb"><span>inhale</span></div><p>Take a breath</p><small>There's nowhere you need to be.</small><button id="breathe-button">Be here a moment <span>→</span></button></div>
+      </aside>
+    </section>
+    <footer class="footer-note"><span>✦</span> Made for the moments when you need a softer place to land <span class="footer-right">No rush. No rules. Just here.</span></footer>
+  </main>
+
+  <div class="dialog-backdrop" id="dialog-backdrop" hidden><section class="activity-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><button class="dialog-close" id="dialog-close" aria-label="Close">×</button><div class="dialog-icon" id="dialog-icon">☕</div><p class="eyebrow" id="dialog-kicker">A SMALL RITUAL</p><h2 id="dialog-title">Make something warm</h2><p id="dialog-copy">The kettle is beginning to sing. What sounds nice?</p><div class="dialog-options" id="dialog-options"></div><div class="dialog-response" id="dialog-response" aria-live="polite"></div></section></div>
+
+  <div class="sound-popover" id="sound-popover" hidden><div class="sound-head"><span>Sounds of home</span><button id="sound-close" aria-label="Close sound settings">×</button></div><p>Choose the sounds that feel good.</p><label><span>Rain on the window</span><input type="range" min="0" max="100" value="35" data-sound="rain"></label><label><span>Fireplace crackle</span><input type="range" min="0" max="100" value="25" data-sound="fire"></label><label><span>Soft piano ambience</span><input type="range" min="0" max="100" value="15" data-sound="music"></label><div class="sound-foot"><span>Sound is off until you invite it in.</span><div class="sound-buttons"><button id="mute-all" aria-pressed="false">Mute all</button><button id="audio-enable">Turn sounds on</button></div></div></div>
+
+  <aside class="journal-drawer" id="journal-drawer" aria-label="Little journal" hidden><button class="drawer-close" id="journal-close" aria-label="Close journal">×</button><p class="eyebrow">YOUR LITTLE JOURNAL</p><h2>Things you noticed</h2><p class="journal-intro">A few gentle moments from your time here.</p><div class="journal-entries" id="journal-entries"><div class="empty-journal">Your page is still blank.<br>That's a lovely place to begin. <span>✦</span></div></div><div class="journal-bottom">This little life is yours. No need to hurry. <span>♡</span></div></aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
