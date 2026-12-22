@@ -17,7 +17,10 @@
         <span class="brand-mark">☼</span><span><b>A little place</b><small>of peace</small></span>
       </a>
       <div class="weather-note"><span class="weather-icon" id="weather-icon">☔</span><span><b id="weather-label">Soft rain</b><small id="day-label">A slow Sunday · 4:18 pm</small></span></div>
-      <button class="sound-button" id="sound-toggle" aria-label="Open sound settings"><span>♫</span><span class="sound-label">Sounds</span><i class="sound-dot"></i></button>
+      <div class="topbar-actions">
+        <button class="theme-button" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Night</span></button>
+        <button class="sound-button" id="sound-toggle" aria-label="Open sound settings"><span>♫</span><span class="sound-label">Sounds</span><i class="sound-dot"></i></button>
+      </div>
     </header>
 
     <section class="game-layout" aria-label="Cottage game">
@@ -67,7 +70,18 @@
       <aside class="side-panel">
         <div class="welcome-card"><span class="tiny-sun">☼</span><p class="eyebrow">A NOTE TO YOURSELF</p><p class="welcome-copy" id="welcome-copy">You don't have to be anywhere else right now.</p><span class="signature">— with kindness</span></div>
         <div class="now-card"><div class="card-head"><span>Little comforts</span><span class="comfort-icon">♡</span></div><div class="comfort-list" id="comfort-list"><div><span class="comfort-symbol tea-symbol">⌂</span><span>Warm drink</span><b id="warm-count">ready</b></div><div><span class="comfort-symbol">✿</span><span>Garden</span><b id="garden-count">growing</b></div><div><span class="comfort-symbol">♡</span><span>Miso</span><b id="cat-count">napping</b></div></div><button class="journal-link" id="journal-open">See your little journal <span>↗</span></button></div>
-        <div class="breath-card"><div class="breath-orb" id="breath-orb"><span>inhale</span></div><p>Take a breath</p><small>There's nowhere you need to be.</small><button id="breathe-button">Be here a moment <span>→</span></button></div>
+        <div class="breath-card">
+          <div class="breath-orb" id="breath-orb" aria-hidden="true"><span id="breath-phase">Ready</span></div>
+          <p id="breath-title">A little breathing space</p>
+          <small id="breath-instruction">Inhale as the circle grows · hold 5 seconds · exhale as it softens.</small>
+          <div class="breath-count" id="breath-count" aria-live="polite">Choose how many breaths</div>
+          <div class="breath-choices" role="group" aria-label="Number of breaths">
+            <button type="button" class="breath-choice" data-count="3" aria-pressed="false">3</button>
+            <button type="button" class="breath-choice selected" data-count="5" aria-pressed="true">5</button>
+            <label class="breath-custom"><span>Custom</span><input id="breath-custom-count" type="number" min="1" max="20" inputmode="numeric" aria-label="Custom number of breaths"></label>
+          </div>
+          <button id="breathe-button">Begin 5 breaths <span>→</span></button>
+        </div>
       </aside>
     </section>
     <footer class="footer-note"><span>✦</span> Made for the moments when you need a softer place to land <span class="footer-right">No rush. No rules. Just here.</span></footer>

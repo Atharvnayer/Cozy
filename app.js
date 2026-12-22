@@ -17,6 +17,22 @@ const activityActions = $('#activity-actions');
 let toastTimeout;
 let weatherIndex = 0;
 
+const themeToggle = $('#theme-toggle');
+function setDarkMode(enabled) {
+  document.body.classList.toggle('dark-mode', enabled);
+  themeToggle.setAttribute('aria-pressed', String(enabled));
+  themeToggle.setAttribute('aria-label', enabled ? 'Switch to light mode' : 'Switch to dark mode');
+  $('.theme-icon', themeToggle).textContent = enabled ? '☼' : '☾';
+  $('.theme-label', themeToggle).textContent = enabled ? 'Day' : 'Night';
+  $('meta[name="theme-color"]').setAttribute('content', enabled ? '#242c29' : '#f4efe5');
+}
+setDarkMode(localStorage.getItem('little-place-theme') === 'dark');
+themeToggle.addEventListener('click', () => {
+  const enabled = !document.body.classList.contains('dark-mode');
+  setDarkMode(enabled);
+  localStorage.setItem('little-place-theme', enabled ? 'dark' : 'light');
+});
+
 function showToast(message) {
   const toast = $('#toast');
   toast.textContent = message;
@@ -141,11 +157,87 @@ $('#decor-toggle').addEventListener('click', () => {
   showToast(['Your cottage feels a little more like you.','A soft rose tint warms the room.','A quiet sage daydream for the walls.'][state.decor]);
 });
 
+let breathTimer = null;
+let breathCycle = 0;
+let breathTarget = 5;
+let selectedBreaths = 5;
+const breathPhases = [
+  { name: 'Inhale', className: 'phase-inhale', seconds: 4 },
+  { name: 'Hold', className: 'phase-hold', seconds: 5 },
+  { name: 'Exhale', className: 'phase-exhale', seconds: 6 }
+];
+
+function updateBreathStartLabel() {
+  $('#breathe-button').innerHTML = `Begin ${selectedBreaths} ${selectedBreaths === 1 ? 'breath' : 'breaths'} <span>→</span>`;
+}
+function setBreathPhase(phase) {
+  const orb = $('#breath-orb');
+  orb.classList.remove('phase-inhale', 'phase-hold', 'phase-exhale');
+  orb.style.transitionDuration = `${phase.seconds}s`;
+  orb.classList.add(phase.className);
+  $('#breath-phase').textContent = phase.name;
+  $('#breath-count').textContent = `Breath ${breathCycle} of ${breathTarget} · ${phase.name.toLowerCase()} for ${phase.seconds} seconds`;
+}
+function finishBreathing(completed = false) {
+  clearTimeout(breathTimer);
+  breathTimer = null;
+  $('.breath-card').classList.remove('breathing');
+  $('#breath-orb').classList.remove('phase-inhale', 'phase-hold', 'phase-exhale');
+  $('#breath-orb').style.transitionDuration = '.8s';
+  $('#breath-phase').textContent = completed ? 'Lovely' : 'Ready';
+  $('#breath-title').textContent = completed ? 'You made a little space' : 'A little breathing space';
+  $('#breath-instruction').textContent = completed
+    ? `You completed ${breathTarget} gentle ${breathTarget === 1 ? 'breath' : 'breaths'}. Take your time.`
+    : 'Inhale as the circle grows · hold 5 seconds · exhale as it softens.';
+  $('#breath-count').textContent = completed ? 'A moment just for you' : 'Choose how many breaths';
+  $('#breathe-button').innerHTML = completed
+    ? 'Breathe again <span>♡</span>'
+    : `Begin ${selectedBreaths} ${selectedBreaths === 1 ? 'breath' : 'breaths'} <span>→</span>`;
+  $$('.breath-choice, #breath-custom-count').forEach(control => { control.disabled = false; });
+  if (completed) addJournal('You gave yourself a small quiet moment to breathe.');
+}
+function runBreathPhase(index = 0) {
+  if (index >= breathPhases.length) {
+    breathCycle += 1;
+    if (breathCycle > breathTarget) { finishBreathing(true); return; }
+    index = 0;
+  }
+  const phase = breathPhases[index];
+  setBreathPhase(phase);
+  breathTimer = setTimeout(() => runBreathPhase(index + 1), phase.seconds * 1000);
+}
+
+$$('.breath-choice').forEach(button => button.addEventListener('click', () => {
+  selectedBreaths = Number(button.dataset.count);
+  $$('.breath-choice').forEach(choice => {
+    const selected = choice === button;
+    choice.classList.toggle('selected', selected);
+    choice.setAttribute('aria-pressed', String(selected));
+  });
+  $('#breath-custom-count').value = '';
+  updateBreathStartLabel();
+}));
+$('#breath-custom-count').addEventListener('input', event => {
+  const value = Number(event.currentTarget.value);
+  if (!Number.isInteger(value) || value < 1 || value > 20) return;
+  selectedBreaths = value;
+  $$('.breath-choice').forEach(choice => {
+    choice.classList.remove('selected');
+    choice.setAttribute('aria-pressed', 'false');
+  });
+  updateBreathStartLabel();
+});
 $('#breathe-button').addEventListener('click', () => {
-  const card = $('.breath-card'); const active = card.classList.toggle('breathing');
-  $('#breathe-button').innerHTML = active ? 'Finish whenever you like <span>♡</span>' : 'Be here a moment <span>→</span>';
-  $('#breath-orb span').textContent = active ? 'inhale' : 'inhale';
-  if (active) { addJournal('You gave yourself a small quiet moment to breathe.'); showToast('Breathe in slowly. Let the moment be enough.'); }
+  if (breathTimer !== null) { finishBreathing(false); return; }
+  breathTarget = selectedBreaths;
+  breathCycle = 1;
+  $('.breath-card').classList.add('breathing');
+  $('#breath-title').textContent = 'Follow the circle';
+  $('#breath-instruction').textContent = 'Inhale 4 seconds · hold 5 seconds · exhale 6 seconds.';
+  $('#breathe-button').innerHTML = 'Stop whenever you like <span>×</span>';
+  $$('.breath-choice, #breath-custom-count').forEach(control => { control.disabled = true; });
+  showToast('Follow the circle: inhale, hold for 5, then exhale.');
+  runBreathPhase();
 });
 
 function openJournal() { $('#journal-drawer').hidden = false; $('#journal-close').focus(); }
