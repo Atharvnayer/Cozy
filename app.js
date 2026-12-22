@@ -158,6 +158,7 @@ $('#decor-toggle').addEventListener('click', () => {
 });
 
 let breathTimer = null;
+let breathCustomStartTimer = null;
 let breathCycle = 0;
 let breathTarget = 5;
 let selectedBreaths = 5;
@@ -180,7 +181,9 @@ function setBreathPhase(phase) {
 }
 function finishBreathing(completed = false) {
   clearTimeout(breathTimer);
+  clearTimeout(breathCustomStartTimer);
   breathTimer = null;
+  breathCustomStartTimer = null;
   $('.breath-card').classList.remove('breathing');
   $('#breath-orb').classList.remove('phase-inhale', 'phase-hold', 'phase-exhale');
   $('#breath-orb').style.transitionDuration = '.8s';
@@ -207,6 +210,21 @@ function runBreathPhase(index = 0) {
   breathTimer = setTimeout(() => runBreathPhase(index + 1), phase.seconds * 1000);
 }
 
+function startBreathing() {
+  if (breathTimer !== null) return;
+  clearTimeout(breathCustomStartTimer);
+  breathCustomStartTimer = null;
+  breathTarget = selectedBreaths;
+  breathCycle = 1;
+  $('.breath-card').classList.add('breathing');
+  $('#breath-title').textContent = 'Follow the circle';
+  $('#breath-instruction').textContent = 'Your meditation will guide each breath automatically: inhale 4 seconds · hold 5 seconds · exhale 6 seconds.';
+  $('#breathe-button').innerHTML = 'Stop whenever you like <span>×</span>';
+  $$('.breath-choice, #breath-custom-count').forEach(control => { control.disabled = true; });
+  showToast('Your breathing meditation is beginning. Follow the circle gently.');
+  runBreathPhase();
+}
+
 $$('.breath-choice').forEach(button => button.addEventListener('click', () => {
   selectedBreaths = Number(button.dataset.count);
   $$('.breath-choice').forEach(choice => {
@@ -215,10 +233,12 @@ $$('.breath-choice').forEach(button => button.addEventListener('click', () => {
     choice.setAttribute('aria-pressed', String(selected));
   });
   $('#breath-custom-count').value = '';
-  updateBreathStartLabel();
+  startBreathing();
 }));
 $('#breath-custom-count').addEventListener('input', event => {
   const value = Number(event.currentTarget.value);
+  clearTimeout(breathCustomStartTimer);
+  breathCustomStartTimer = null;
   if (!Number.isInteger(value) || value < 1 || value > 20) return;
   selectedBreaths = value;
   $$('.breath-choice').forEach(choice => {
@@ -226,18 +246,12 @@ $('#breath-custom-count').addEventListener('input', event => {
     choice.setAttribute('aria-pressed', 'false');
   });
   updateBreathStartLabel();
+  $('#breath-count').textContent = `Your ${value}-breath meditation will begin automatically.`;
+  breathCustomStartTimer = setTimeout(startBreathing, 900);
 });
 $('#breathe-button').addEventListener('click', () => {
   if (breathTimer !== null) { finishBreathing(false); return; }
-  breathTarget = selectedBreaths;
-  breathCycle = 1;
-  $('.breath-card').classList.add('breathing');
-  $('#breath-title').textContent = 'Follow the circle';
-  $('#breath-instruction').textContent = 'Inhale 4 seconds · hold 5 seconds · exhale 6 seconds.';
-  $('#breathe-button').innerHTML = 'Stop whenever you like <span>×</span>';
-  $$('.breath-choice, #breath-custom-count').forEach(control => { control.disabled = true; });
-  showToast('Follow the circle: inhale, hold for 5, then exhale.');
-  runBreathPhase();
+  startBreathing();
 });
 
 function openJournal() { $('#journal-drawer').hidden = false; $('#journal-close').focus(); }
