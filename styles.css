@@ -5,3 +5,72 @@
 @media(max-width:800px){.game-shell{padding:0 18px}.topbar{height:72px}.game-layout{grid-template-columns:1fr;gap:12px;padding-top:15px}.place-nav{order:2;min-height:0;padding:5px 8px;flex-direction:row;justify-content:space-around;border-radius:15px}.nav-caption,.nav-spacer{display:none}.place-button{height:51px;width:65px;margin:0}.journal-nav{border:0;padding-top:0}.world-card{order:1}.side-panel{order:3;display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.welcome-card{min-height:132px}.now-card{grid-row:span 2}.breath-card{grid-column:1}.footer-note{margin-top:15px}.art-frame{aspect-ratio:1.58}.scene-heading{padding-bottom:10px}.scene-heading h1{font-size:24px}}
 @media(max-width:520px){.game-shell{padding:0 12px}.topbar{height:67px}.brand b{font-size:13px}.brand small{font-size:10px}.brand-mark{width:33px;height:33px}.weather-note{gap:7px}.weather-icon{width:30px;height:30px;font-size:16px}.weather-note b{font-size:10px}.weather-note small{font-size:8px}.sound-button{padding:7px 10px}.sound-label{font-size:0}.sound-button>span:first-child{font-size:16px}.game-layout{padding-top:12px}.art-frame{aspect-ratio:1.1;border-width:3px}.room-wall{inset-bottom:28%}.window-frame{left:6%;top:11%;width:34%;height:41%;padding:5px}.moon{width:20px;height:20px}.picture-frame{left:53%;top:12%;width:17%;height:18%;border-width:4px}.picture-frame span{font-size:19px}.shelf{left:52%;width:25%;top:37%}.fireplace{left:68%;width:27%;height:38%;bottom:27%}.armchair{left:32%;width:31%;height:39%;bottom:26%}.side-table{left:17%;width:15%;bottom:27%}.plant-one{right:2%;width:10%;bottom:27%}.plant-two{left:3%;width:10%;bottom:27%}.cat{left:58%;width:12%;bottom:26%}.rug{left:24%;width:56%;bottom:13%}.scene-hint{font-size:8px;padding:7px 10px;bottom:8px}.scene-heading h1{font-size:22px}.eyebrow{font-size:7px}.round-tool{width:30px;height:30px}.activity-bar{padding:11px 10px}.activity-actions{gap:6px}.activity-actions button{font-size:8px;padding:7px 8px}.activity-actions button span{margin-right:3px}.activity-label{margin-bottom:8px}.side-panel{gap:8px}.welcome-copy{font-size:14px}.footer-note{font-size:8px;line-height:1.5}.footer-right{display:block;float:none;margin-top:4px}.place-button{width:58px}.place-button small{font-size:8px}.place-button span{font-size:18px}.sound-popover{top:64px;right:10px;width:min(292px,calc(100vw - 20px))}.dialog-backdrop{padding:13px}.activity-dialog{padding:25px 20px 19px}.activity-dialog h2{font-size:23px}.journal-drawer{padding-left:22px;padding-right:22px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Guided breathing */
+.breath-card{text-align:center}
+.breath-card .breath-orb{transform:scale(.82);animation:none!important;transition:transform 4s ease-in-out}
+.breath-card.breathing .breath-orb{animation:none!important}
+.breath-orb.phase-inhale{transform:scale(1.22)}
+.breath-orb.phase-hold{transform:scale(1.22)}
+.breath-orb.phase-exhale{transform:scale(.82)}
+.breath-orb span{font-size:8px;letter-spacing:.02em}
+.breath-card p{margin:0 0 5px}
+.breath-card>small{display:block;min-height:27px;line-height:1.45}
+.breath-count{margin:9px 0 7px;color:#817664;font-size:9px;min-height:13px}
+.breath-choices{display:flex;align-items:center;justify-content:center;gap:5px}
+.breath-choice,.breath-custom{height:25px;border:1px solid #e8e1d5;border-radius:14px;background:#fffdf8;color:#786f62;font-size:9px}
+.breath-choice{width:29px;padding:0}
+.breath-choice.selected{background:#e6e9db;border-color:#d8dfce;color:#58684f}
+.breath-custom{display:flex;align-items:center;gap:4px;padding:0 7px;white-space:nowrap}
+.breath-custom input{width:28px;border:0;outline:0;background:transparent;color:inherit;text-align:center;font:inherit}
+.breath-custom input::placeholder{color:#aaa092}
+.breath-choice:disabled,.breath-custom input:disabled{opacity:.55;cursor:default}
+.breath-card button#breathe-button{margin-top:10px}
+@media(max-width:800px){.breath-card>small{min-height:27px}.breath-card{min-width:0}.breath-choices{gap:4px;flex-wrap:wrap}.breath-custom{gap:3px;padding:0 6px}.breath-custom input{width:24px}}
+
+/* A softer, dusk-toned palette for evenings. */
+.topbar-actions{display:flex;align-items:center;gap:9px}
+.theme-button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:37px;padding:0 12px;border:1px solid var(--line);border-radius:24px;background:#fffdf9;color:#756c60;font-size:11px;transition:background .2s,border-color .2s,color .2s}
+.theme-button:hover{background:#f5efe5}
+.theme-icon{font-size:16px;color:#9e7857;line-height:1}
+.dark-mode{--ink:#e7e1d5;--muted:#a9aa9f;--cream:#303936;--paper:#2a322f;--line:#46514a;--shadow:0 12px 36px #10171445}
+body.dark-mode{background:#202725;color:var(--ink);background-image:radial-gradient(ellipse at 30% 0%,#303a35 0,transparent 58%)}
+.dark-mode .topbar{border-color:#3e4942}
+.dark-mode .brand,.dark-mode .scene-heading h1{color:#e8e0d1}
+.dark-mode .brand-mark{background:#3e463b;color:#e3c18d}
+.dark-mode .brand small,.dark-mode .weather-note small{color:#aaa99c}
+.dark-mode .weather-icon{background:#39443c;color:#c5c6a9}
+.dark-mode .theme-button,.dark-mode .sound-button{background:#2c3531;border-color:#48534c;color:#ded8cb}
+.dark-mode .theme-button:hover{background:#39443d}
+.dark-mode .theme-icon,.dark-mode .sound-button>span:first-child{color:#e0bd88}
+.dark-mode .place-nav,.dark-mode .activity-bar,.dark-mode .welcome-card,.dark-mode .now-card,.dark-mode .breath-card{background:#2a322f;border-color:#414c45}
+.dark-mode .place-button{color:#b4b1a4}
+.dark-mode .place-button:hover,.dark-mode .place-button.active{background:#3a463d;color:#e3d4b8}
+.dark-mode .nav-caption,.dark-mode .activity-label,.dark-mode .eyebrow{color:#b5a68e}
+.dark-mode .round-tool,.dark-mode .activity-actions button,.dark-mode .breath-choice,.dark-mode .breath-custom{background:#333d37;border-color:#4b574e;color:#e1dbcf}
+.dark-mode .round-tool:hover,.dark-mode .activity-actions button:hover{background:#414d43}
+.dark-mode .welcome-card{background:linear-gradient(145deg,#394138,#2c3530)}
+.dark-mode .tiny-sun,.dark-mode .welcome-copy,.dark-mode .card-head,.dark-mode .comfort-list>div,.dark-mode .breath-card p{color:#e5ded0}
+.dark-mode .signature,.dark-mode .breath-card small,.dark-mode .breath-count,.dark-mode .footer-note{color:#aaa99e}
+.dark-mode .now-card,.dark-mode .journal-link{color:#d8d2c5}
+.dark-mode .comfort-list>div{border-color:#424c45}
+.dark-mode .comfort-symbol{background:#39443c;color:#d9c49e}
+.dark-mode .journal-link{border-color:#465149}
+.dark-mode .breath-orb{background:radial-gradient(circle at 35% 30%,#70816c,#455648 72%);box-shadow:0 0 24px #a0ad7b21}
+.dark-mode .breath-choice.selected{background:#465744;border-color:#60735d;color:#edf0df}
+.dark-mode .breath-custom input{color:#eee7d9}
+.dark-mode .art-frame{border-color:#343d37;box-shadow:0 12px 32px #10171470}
+.dark-mode .scene-art{filter:brightness(.78) saturate(.86)}
+.dark-mode .scene-hint,.dark-mode .outdoor-hotspot{background:#29332dcc;color:#eee4d0;border-color:#859078}
+.dark-mode .toast{background:#313b34;color:#f0e8da}
+.dark-mode .activity-dialog,.dark-mode .sound-popover,.dark-mode .journal-drawer{background:#29322e;border-color:#46514a;color:#e4ded2}
+.dark-mode .activity-dialog h2,.dark-mode .journal-drawer h2,.dark-mode .sound-head{color:#eee5d5}
+.dark-mode .activity-dialog>p:not(.eyebrow),.dark-mode .sound-popover>p,.dark-mode .journal-intro,.dark-mode .sound-foot{color:#b8b5a8}
+.dark-mode .dialog-close,.dark-mode .drawer-close,.dark-mode .sound-head button{color:#ddd4c4}
+.dark-mode .dialog-options button,.dark-mode .sound-foot button{background:#343e38;border-color:#4b574e;color:#e4ddcf}
+.dark-mode .dialog-response{background:#364239;color:#d9e0ca}
+.dark-mode .sound-popover label,.dark-mode .journal-entry{border-color:#424c45;color:#d9d3c7}
+.dark-mode .sound-popover input{accent-color:#b7a77e}
+.dark-mode .journal-entry time,.dark-mode .empty-journal,.dark-mode .journal-bottom{color:#aaa99e}
+.dark-mode .footer-note>span:first-child,.dark-mode .footer-right{color:#c3a77c}
+@media(max-width:520px){.topbar-actions{gap:5px}.theme-button{width:36px;min-height:35px;padding:0}.theme-label,.sound-label{display:none}.theme-icon{font-size:17px}.dark-mode .weather-note small{display:none}}
